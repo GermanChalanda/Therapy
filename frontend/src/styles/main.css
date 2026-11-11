@@ -1,0 +1,140 @@
+/*
+ * Tokens que no son color (los colores viven en src/theme/tokens.ts).
+ * Ver docs/design/DESIGN_SYSTEM.md.
+ *
+ * Vuetify 4 usa CSS layers, así que estas reglas (sin layer) ganan sin
+ * necesidad de !important.
+ */
+@import '@fontsource/jost/latin-400.css';
+@import '@fontsource/jost/latin-500.css';
+@import '@fontsource/jost/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+
+:root {
+  --font-ui: 'Jost', 'Century Gothic', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --v-font-body: var(--font-ui);
+  --v-font-heading: var(--font-ui);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-1: 0 1px 2px rgb(78 52 46 / 0.06), 0 4px 14px rgb(78 52 46 / 0.06);
+  --shadow-2: 0 12px 40px rgb(78 52 46 / 0.14);
+
+  --content-max: 1200px;
+  --touch-min: 44px;
+}
+
+html,
+body {
+  background: rgb(var(--v-theme-background));
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: 16px;
+}
+
+::selection {
+  background: rgb(var(--v-theme-rose-tint));
+}
+
+/* --- Tipografía ----------------------------------------------------------- */
+
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.t-title-lg {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.t-title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.t-body-sm {
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.t-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.t-soft {
+  color: rgb(var(--v-theme-ink-soft));
+}
+
+.t-muted {
+  color: rgb(var(--v-theme-ink-muted));
+}
+
+.t-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Componentes ---------------------------------------------------------- */
+
+.v-btn {
+  letter-spacing: 0;
+  font-weight: 500;
+  min-height: var(--touch-min);
+}
+
+.v-btn--size-small {
+  min-height: 32px;
+}
+
+.v-card {
+  background: rgb(var(--v-theme-surface));
+}
+
+.v-chip {
+  min-height: 36px;
+}
+
+/* Chip seleccionado: fondo rosa suave, borde y texto vino. */
+.v-chip.chip-selectable.v-chip--selected,
+.v-chip.chip-selectable[aria-pressed='true'] {
+  background: rgb(var(--v-theme-rose-tint));
+  border-color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary));
+}
+
+.v-overlay__content > .v-card,
+.v-bottom-sheet > .v-bottom-sheet__content > .v-card {
+  box-shadow: var(--shadow-2);
+  border-radius: var(--radius-lg);
+}
+
+/* Contenedor de página centrado. */
+.page {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 16px;
+}
+
+@media (min-width: 840px) {
+  .page {
+    padding: 32px;
+  }
+}
